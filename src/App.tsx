@@ -1,35 +1,48 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState } from "react";
+
+// This is your floating panel.
+// Style it with CSS/Tailwind as you like.
+// It will be scoped to the Shadow DOM.
+const panelStyles: React.CSSProperties = {
+  position: "fixed",
+  top: "20px",
+  right: "20px",
+  width: "350px",
+  height: "600px",
+  backgroundColor: "white",
+  border: "1px solid #ddd",
+  borderRadius: "8px",
+  boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+  zIndex: 2147483647, // Max z-index
+  padding: "16px",
+  fontFamily: "sans-serif",
+  color: "black",
+};
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [text, setText] = useState("");
+
+  const handleAskAI = () => {
+    // Send a message to the background script
+    chrome.runtime.sendMessage({ type: "ASK_AI", query: text }, (response) => {
+      console.log("Response from background:", response.answer);
+    });
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div style={panelStyles}>
+      <h2>My AI Panel</h2>
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        style={{ width: "100%", minHeight: "100px" }}
+        placeholder="Ask something..."
+      />
+      <button onClick={handleAskAI} style={{ marginTop: "8px" }}>
+        Send to AI
+      </button>
+    </div>
+  );
 }
 
-export default App
+export default App;
