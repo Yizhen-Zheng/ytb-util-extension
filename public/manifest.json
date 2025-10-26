@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Youtube E-learn Enhancer",
+  "version": "1.0",
+  "description": "Enhance your E-learn experience on Youtube",
+  "permissions": ["scripting", "activeTab", "tabs", "storage"],
+  "host_permissions": ["https://*.youtube.com/*", "http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.youtube.com/*"],
+      "js": ["contentScript.js"]
+    }
+  ],
+  "web_accessible_resources": { "resources": ["/assets/*", "*.png", "*.svg", "*.ico"] },
+  "icons": {
+    "16": "assets/16.png",
+    "32": "assets/32.png",
+    "48": "assets/48.png",
+    "128": "assets/128.png"
+  },
+  "action": {
+    "default_title": "Youtube E-learn Enhancer"
+  }
+}
