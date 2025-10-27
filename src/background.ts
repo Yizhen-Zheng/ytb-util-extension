@@ -1,4 +1,4 @@
-declare const chrome: any;
+// declare const chrome: any;
 
 // Listens for messages from the React App
 chrome.runtime.onMessage.addListener(

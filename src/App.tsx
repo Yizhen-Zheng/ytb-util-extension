@@ -1,23 +1,4 @@
-import React, { useState } from "react";
-
-// This is your floating panel.
-// Style it with CSS/Tailwind as you like.
-// It will be scoped to the Shadow DOM.
-const panelStyles: React.CSSProperties = {
-  position: "fixed",
-  top: "20px",
-  right: "20px",
-  width: "350px",
-  height: "600px",
-  backgroundColor: "white",
-  border: "1px solid #ddd",
-  borderRadius: "8px",
-  boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
-  zIndex: 2147483647, // Max z-index
-  padding: "16px",
-  fontFamily: "sans-serif",
-  color: "black",
-};
+import { useState } from "react";
 
 function App() {
   const [text, setText] = useState("");
@@ -30,15 +11,18 @@ function App() {
   };
 
   return (
-    <div style={panelStyles}>
-      <h2>My AI Panel</h2>
+    <div className="fixed top-5 right-5 w-[350px] h-[600px] bg-white border border-[#ddd] rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.15)] z-2147483647 p-4 font-sans text-black">
+      <h2 className="text-amber-400 text-xl font-semibold">My AI Panel</h2>
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
-        style={{ width: "100%", minHeight: "100px" }}
+        className="mt-4 w-full min-h-[100px] resize-none rounded-md border border-gray-300 p-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
         placeholder="Ask something..."
       />
-      <button onClick={handleAskAI} style={{ marginTop: "8px" }}>
+      <button
+        onClick={handleAskAI}
+        className="mt-3 inline-flex items-center justify-center rounded-md bg-blue-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200"
+      >
         Send to AI
       </button>
     </div>
