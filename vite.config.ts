@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "path";
 import tailwindcss from "@tailwindcss/vite";
+
 // https://vite.dev/config/
 
 const iconFiles = ["icon-16.png", "icon-32.png", "icon-48.png", "icon-128.png"];
@@ -26,6 +27,11 @@ export default defineConfig({
         chunkFileNames: "[name].js",
         assetFileNames: "assets/[name].[ext]",
       },
+    },
+  },
+  resolve: {
+    alias: {
+      "@": resolve(__dirname, "./src"),
     },
   },
 });
