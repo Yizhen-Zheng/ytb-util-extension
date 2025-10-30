@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useState } from "react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
 // import { Card, CardHeader, CardContent, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 interface SidepanelContainerProps {
@@ -104,20 +105,20 @@ function SidepanelContainer({ title, children }: SidepanelContainerProps) {
       className="fixed right-4 z-2147483647 w-[350px] font-sans text-black"
       style={{ top: panelPosition.top, bottom: panelPosition.bottom }}
     >
-      <div className="flex h-full flex-col overflow-hidden rounded-lg border border-[#ddd] ">
+      <div className="flex flex-row overflow-auto justify-between itemscenter  border border-[#ddd] bg-white rounded-t-2xl">
+        <h1>{title}</h1>
         <CollapsibleTrigger asChild>
-          <button
+          <Button
             type="button"
-            className="flex w-full items-center justify-between bg-gray-50 px-4 py-4 text-lg font-semibold text-black transition-colors hover:bg-gray-200 focus:outline-none rounded-t-2xl "
+            className="flex w-12  items-center justify-between bg-gray-50 px-4 py-4 text-lg font-semibold text-black transition-colors hover:bg-gray-200 focus:outline-none rounded-tr-2xl "
           >
-            <h1>{title}</h1>
             <ChevronDown className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`} />
-          </button>
+          </Button>
         </CollapsibleTrigger>
-        <CollapsibleContent className="flex-1 overflow-hidden border-t border-gray-400 p-0   min-h-0">
-          <div className="flex flex-col gap-3 h-full bg-white transition-all duration-300">{children}</div>
-        </CollapsibleContent>
       </div>
+      <CollapsibleContent className="flex-1 overflow-hidden border-t border-gray-400 p-0   min-h-0">
+        <div className="flex flex-col gap-3 h-full bg-white transition-all duration-300">{children}</div>
+      </CollapsibleContent>
     </Collapsible>
   );
 }
