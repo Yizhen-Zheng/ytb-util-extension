@@ -2,8 +2,8 @@ import { Position, type NodeProps, type Node } from "@xyflow/react";
 import { BaseNode, BaseNodeContent, BaseNodeHeader } from "@/components/reactflow/base-node";
 import { BaseHandle } from "@/components/reactflow/base-handle";
 
-export type PlainNode = Node<{ data: { label: string } }, "PlainNode">;
-const PlainNode = (props: NodeProps) => {
+export type RiadmapNode = Node<{ data: { label: string } }, "PlainNode">;
+const RoadmapNode = (props: NodeProps) => {
   console.log("VideoNode props: ", props);
   return (
     <BaseNode className="">
@@ -17,4 +17,4 @@ const PlainNode = (props: NodeProps) => {
   );
 };
 
-export default PlainNode;
+export default RoadmapNode;

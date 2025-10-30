@@ -1,7 +1,7 @@
 import { BaseEdge, EdgeText, getBezierPath, type EdgeProps, type Edge } from "@xyflow/react";
 
-export type PlainEdge = Edge<{ data: { label: string } }, "PlainEdge">;
-const PlainEdge = (props: EdgeProps) => {
+export type RoadmapEdge = Edge<{ data: { label: string } }, "PlainEdge">;
+const RoadmapEdge = (props: EdgeProps) => {
   const { sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition } = props;
   const [edgePath, labelX, labelY] = getBezierPath({
     sourceX,
@@ -28,4 +28,4 @@ const PlainEdge = (props: EdgeProps) => {
   );
 };
 
-export default PlainEdge;
+export default RoadmapEdge;
