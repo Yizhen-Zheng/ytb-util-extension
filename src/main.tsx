@@ -1,23 +1,71 @@
 // This script runs *inside* the Shadow DOM
 
 import React from "react";
-import ReactDOM from "react-dom/client";
+import { createRoot, type Root } from "react-dom/client";
 import App from "./App";
+import LearnSearchBtn from "./components/buttons/LearnSearchBtn";
 import "./index.css";
 
-export type MountResult = {
-  root: ReactDOM.Root;
+export type MountTargets = {
+  appContainer: Element;
+  learnSearchContainer?: Element | null;
 };
 
-export function mountApp(target: Element): MountResult {
-  const root = ReactDOM.createRoot(target);
-  root.render(
+export type MountHandle = {
+  update(options: Pick<MountTargets, "learnSearchContainer">): void;
+  unmount(): void;
+};
+
+function renderLearnSearchButton(
+  container: Element | null | undefined,
+  state: { root: Root | null; host: Element | null }
+) {
+  if (!container) {
+    if (state.root) {
+      state.root.unmount();
+      state.root = null;
+      state.host = null;
+    }
+    return;
+  }
+
+  let root = state.root;
+  if (!root || state.host !== container) {
+    if (root) {
+      root.unmount();
+    }
+    root = createRoot(container);
+    state.root = root;
+    state.host = container;
+  }
+
+  root.render(<LearnSearchBtn />);
+}
+
+export function mountApp(targets: MountTargets): MountHandle {
+  const appRoot = createRoot(targets.appContainer);
+  appRoot.render(
     <React.StrictMode>
       <App />
     </React.StrictMode>
   );
 
-  return { root };
+  const learnSearchState: { root: Root | null; host: Element | null } = {
+    root: null,
+    host: null,
+  };
+
+  renderLearnSearchButton(targets.learnSearchContainer ?? null, learnSearchState);
+
+  return {
+    update({ learnSearchContainer }) {
+      renderLearnSearchButton(learnSearchContainer ?? null, learnSearchState);
+    },
+    unmount() {
+      appRoot.unmount();
+      renderLearnSearchButton(null, learnSearchState);
+    },
+  };
 }
 
 // Expose the mount function on the global scope so the content script
