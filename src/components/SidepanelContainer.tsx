@@ -97,13 +97,15 @@ function SidepanelContainer({ title, children }: SidepanelContainerProps) {
     };
   }, []);
 
-  // TODO: 1, make it rounded, 2, drag bottom border to change height
   return (
     <Collapsible
       open={isOpen}
       onOpenChange={setIsOpen}
       className="fixed right-4 z-2147483647 w-[350px] font-sans text-black"
-      style={{ top: panelPosition.top, bottom: panelPosition.bottom }}
+      style={{
+        top: panelPosition.top,
+        ...(isOpen ? { bottom: panelPosition.bottom } : {}),
+      }}
     >
       <div className="flex flex-row overflow-auto justify-between itemscenter  border border-[#ddd] bg-white rounded-t-2xl">
         <h1>{title}</h1>
@@ -116,7 +118,7 @@ function SidepanelContainer({ title, children }: SidepanelContainerProps) {
           </Button>
         </CollapsibleTrigger>
       </div>
-      <CollapsibleContent className="flex-1 overflow-hidden border-t border-gray-400 p-0   min-h-0">
+      <CollapsibleContent className="flex-1 overflow-hidden border-t border-gray-400 p-0 min-h-0 transition-[height,opacity] duration-200 data-[state=closed]:pointer-events-none data-[state=closed]:h-0 data-[state=closed]:opacity-0">
         <div className="flex flex-col gap-3 h-full bg-white transition-all duration-300">{children}</div>
       </CollapsibleContent>
     </Collapsible>
