@@ -1,6 +1,6 @@
 import type { MountHandle, MountTargets } from "./main";
 
-const HOST_ID = "dom-injection-host-root";
+const SIDEPANEL_HOST_ID = "dom-injection-host-root";
 const APP_CONTAINER_ID = "react-app-container";
 const LEARN_SEARCH_CONTAINER_ID = "learn-search-button-container";
 const LEARN_SEARCH_HOST_ID = "learn-search-host-root";
@@ -8,44 +8,48 @@ const LEARN_SEARCH_HOST_ID = "learn-search-host-root";
 const mountState: { handle: MountHandle | null } = { handle: null };
 
 // for sidepanel
-function ensureHostElements(): {
+function ensureSidepanelHost(): {
   host: HTMLDivElement;
   shadowRoot: ShadowRoot;
-  appContainer: HTMLDivElement;
+  container: HTMLDivElement;
 } {
-  let host = document.getElementById(HOST_ID) as HTMLDivElement | null;
-
+  let host = document.getElementById(SIDEPANEL_HOST_ID) as HTMLDivElement | null;
   if (!host) {
     host = document.createElement("div");
-    host.id = HOST_ID;
+    host.id = SIDEPANEL_HOST_ID;
     document.body.appendChild(host);
   }
   const shadowRoot = host.shadowRoot ?? host.attachShadow({ mode: "open" });
-  let appContainer = shadowRoot.querySelector<HTMLDivElement>(`#${APP_CONTAINER_ID}`);
-  if (!appContainer) {
-    appContainer = document.createElement("div");
-    appContainer.id = APP_CONTAINER_ID;
-    shadowRoot.appendChild(appContainer);
+  let container = shadowRoot.querySelector<HTMLDivElement>(`#${APP_CONTAINER_ID}`);
+  if (!container) {
+    container = document.createElement("div");
+    container.id = APP_CONTAINER_ID;
+    shadowRoot.appendChild(container);
   }
-  return { host, shadowRoot, appContainer };
+  injectStyles(shadowRoot);
+  return { host, shadowRoot, container };
 }
 // for learn search button
-function ensureLearnSearchContainer(): HTMLDivElement | null {
+function ensureLearnSearchHost(): {
+  host: HTMLDivElement | null;
+  shadowRoot: ShadowRoot | null;
+  container: HTMLDivElement | null;
+} {
   const voiceSearchButton = document.getElementById("voice-search-button");
   if (!voiceSearchButton || !voiceSearchButton.parentElement) {
-    return null;
+    return { host: null, shadowRoot: null, container: null };
   }
   let host = document.getElementById(LEARN_SEARCH_HOST_ID) as HTMLDivElement | null;
   if (!host) {
     host = document.createElement("div");
     host.id = LEARN_SEARCH_HOST_ID;
   }
-  host.style.display = "flex";
-  host.style.alignItems = "center";
+  host.className = "style-scope ytd-masthead"; //use the same style-scope as voice search button
   if (host.previousElementSibling !== voiceSearchButton) {
     voiceSearchButton.insertAdjacentElement("afterend", host);
-  }
+  } // attach to search bar after voice search button
 
+  // attach container in shadow dom
   const shadowRoot = host.shadowRoot ?? host.attachShadow({ mode: "open" });
   let container = shadowRoot.querySelector<HTMLDivElement>(`#${LEARN_SEARCH_CONTAINER_ID}`);
   if (!container) {
@@ -53,16 +57,14 @@ function ensureLearnSearchContainer(): HTMLDivElement | null {
     container.id = LEARN_SEARCH_CONTAINER_ID;
     shadowRoot.appendChild(container);
   }
-
   injectStyles(shadowRoot);
-
-  return container;
+  return { host, shadowRoot, container };
 }
 
 function injectStyles(shadowRoot: ShadowRoot) {
+  // use the shared app.css for every shadow dom
   const existing = shadowRoot.querySelector(`link[data-extension-style="true"]`);
   if (existing) return;
-
   const cssUrl = chrome.runtime.getURL("assets/app.css");
   const link = document.createElement("link");
   link.rel = "stylesheet";
@@ -78,6 +80,9 @@ async function mountReact(targets: MountTargets) {
   }
   try {
     const module = await import(chrome.runtime.getURL("app.js"));
+    console.log("Loaded app.js:", module);
+    console.log("mountApp:", module.mountApp);
+    console.log("__DOM_INJECTION_MOUNT__::", (globalThis as any).__DOM_INJECTION_MOUNT__);
     const mount =
       typeof module?.mountApp === "function"
         ? module.mountApp
@@ -96,9 +101,9 @@ async function mountReact(targets: MountTargets) {
 }
 
 function updateLearnSearchMount() {
-  const container = ensureLearnSearchContainer();
+  const { container: learnSearchContainer } = ensureLearnSearchHost();
   if (mountState.handle) {
-    mountState.handle.update({ learnSearchContainer: container });
+    mountState.handle.update({ learnSearchContainer: learnSearchContainer });
   }
 }
 
@@ -111,12 +116,14 @@ function watchForVoiceSearchButton() {
 }
 
 function start() {
-  const { shadowRoot, appContainer } = ensureHostElements();
+  const { shadowRoot, container: sidepanelContainer } = ensureSidepanelHost();
   injectStyles(shadowRoot);
-  mountReact({ appContainer, learnSearchContainer: ensureLearnSearchContainer() ?? null });
+  const { container: learnSearchContainer } = ensureLearnSearchHost();
+  mountReact({ sidepanelContainer, learnSearchContainer: learnSearchContainer });
   watchForVoiceSearchButton();
 }
 
+// entrypoint
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", start, { once: true });
 } else {

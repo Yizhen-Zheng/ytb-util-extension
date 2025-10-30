@@ -7,7 +7,7 @@ import LearnSearchBtn from "./components/buttons/LearnSearchBtn";
 import "./index.css";
 
 export type MountTargets = {
-  appContainer: Element;
+  sidepanelContainer: Element;
   learnSearchContainer?: Element | null;
 };
 
@@ -43,8 +43,8 @@ function renderLearnSearchButton(
 }
 
 export function mountApp(targets: MountTargets): MountHandle {
-  const appRoot = createRoot(targets.appContainer);
-  appRoot.render(
+  const sidepanelRoot = createRoot(targets.sidepanelContainer);
+  sidepanelRoot.render(
     <React.StrictMode>
       <App />
     </React.StrictMode>
@@ -62,7 +62,7 @@ export function mountApp(targets: MountTargets): MountHandle {
       renderLearnSearchButton(learnSearchContainer ?? null, learnSearchState);
     },
     unmount() {
-      appRoot.unmount();
+      sidepanelRoot.unmount();
       renderLearnSearchButton(null, learnSearchState);
     },
   };
