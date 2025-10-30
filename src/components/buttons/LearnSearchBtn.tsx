@@ -1,11 +1,20 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { BookOpen, Search } from "lucide-react";
-// TODO: fix import lucid err
-// TODO: make sure it's loaded after page loaded
 
 export default function LearnSearchBtn() {
   const [isHovered, setIsHovered] = useState(false);
+  useEffect(() => {
+    // Query the masthead element
+    const masthead = document.querySelector("#masthead, ytd-masthead, .ytd-masthead");
 
+    if (masthead) {
+      const computedStyle = window.getComputedStyle(masthead);
+      const bgColor = computedStyle.backgroundColor;
+      console.log("Masthead background color:", bgColor);
+    } else {
+      console.log("Masthead element not found");
+    }
+  }, []);
   return (
     <button
       onMouseEnter={() => setIsHovered(true)}

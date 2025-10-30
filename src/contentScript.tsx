@@ -1,7 +1,7 @@
 import type { MountHandle, MountTargets } from "./main";
 
 const SIDEPANEL_HOST_ID = "dom-injection-host-root";
-const APP_CONTAINER_ID = "react-app-container";
+const SIDEPANEL_CONTAINER_ID = "react-app-container";
 const LEARN_SEARCH_CONTAINER_ID = "learn-search-button-container";
 const LEARN_SEARCH_HOST_ID = "learn-search-host-root";
 
@@ -20,10 +20,10 @@ function ensureSidepanelHost(): {
     document.body.appendChild(host);
   }
   const shadowRoot = host.shadowRoot ?? host.attachShadow({ mode: "open" });
-  let container = shadowRoot.querySelector<HTMLDivElement>(`#${APP_CONTAINER_ID}`);
+  let container = shadowRoot.querySelector<HTMLDivElement>(`#${SIDEPANEL_CONTAINER_ID}`);
   if (!container) {
     container = document.createElement("div");
-    container.id = APP_CONTAINER_ID;
+    container.id = SIDEPANEL_CONTAINER_ID;
     shadowRoot.appendChild(container);
   }
   injectStyles(shadowRoot);
@@ -80,9 +80,9 @@ async function mountReact(targets: MountTargets) {
   }
   try {
     const module = await import(chrome.runtime.getURL("app.js"));
-    console.log("Loaded app.js:", module);
-    console.log("mountApp:", module.mountApp);
-    console.log("__DOM_INJECTION_MOUNT__::", (globalThis as any).__DOM_INJECTION_MOUNT__);
+    // console.log("Loaded app.js:", module);
+    // console.log("mountApp:", module.mountApp);// seems module.mountApp always undefined
+    // console.log("__DOM_INJECTION_MOUNT__::", (globalThis as any).__DOM_INJECTION_MOUNT__);
     const mount =
       typeof module?.mountApp === "function"
         ? module.mountApp
