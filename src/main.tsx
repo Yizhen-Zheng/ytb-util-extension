@@ -4,19 +4,48 @@ import React from "react";
 import { createRoot, type Root } from "react-dom/client";
 import App from "./App";
 import LearnSearchBtn from "./components/buttons/LearnSearchBtn";
+import AddTimestampBtn from "./components/buttons/AddTimestampBtn";
 import "./index.css";
 
 export type MountTargets = {
   sidepanelContainer: Element;
   learnSearchContainer?: Element | null;
+  addTimestampContainer?: Element | null;
 };
 
 export type MountHandle = {
-  update(options: Pick<MountTargets, "learnSearchContainer">): void;
+  update(options: Pick<MountTargets, "learnSearchContainer" | "addTimestampContainer">): void;
   unmount(): void;
 };
 
 function renderLearnSearchButton(
+  container: Element | null | undefined,
+  state: { root: Root | null; host: Element | null }
+) {
+  console.log("LearnSearchButton container: ", container);
+  console.log("LearnSearchButton state: ", state);
+  if (!container) {
+    if (state.root) {
+      state.root.unmount();
+      state.root = null;
+      state.host = null;
+    }
+    return;
+  }
+  let root = state.root;
+  if (!root || state.host !== container) {
+    if (root) {
+      root.unmount();
+    }
+    root = createRoot(container);
+    state.root = root;
+    state.host = container;
+  }
+
+  root.render(<LearnSearchBtn />);
+}
+
+function renderAddTimestampButton(
   container: Element | null | undefined,
   state: { root: Root | null; host: Element | null }
 ) {
@@ -39,7 +68,7 @@ function renderLearnSearchButton(
     state.host = container;
   }
 
-  root.render(<LearnSearchBtn />);
+  root.render(<AddTimestampBtn />);
 }
 
 export function mountApp(targets: MountTargets): MountHandle {
@@ -54,16 +83,36 @@ export function mountApp(targets: MountTargets): MountHandle {
     root: null,
     host: null,
   };
+  const addTimestampState: { root: Root | null; host: Element | null } = {
+    root: null,
+    host: null,
+  };
 
-  renderLearnSearchButton(targets.learnSearchContainer ?? null, learnSearchState);
+  let currentLearnSearchContainer = targets.learnSearchContainer ?? null;
+  let currentAddTimestampContainer = targets.addTimestampContainer ?? null;
+
+  renderLearnSearchButton(currentLearnSearchContainer, learnSearchState);
+  renderAddTimestampButton(currentAddTimestampContainer, addTimestampState);
 
   return {
-    update({ learnSearchContainer }) {
-      renderLearnSearchButton(learnSearchContainer ?? null, learnSearchState);
+    update(options) {
+      if ("learnSearchContainer" in options) {
+        const nextLearnSearchContainer = options.learnSearchContainer ?? null;
+        // Only re-render if the container has changed
+        if (currentLearnSearchContainer !== nextLearnSearchContainer) {
+          currentLearnSearchContainer = options.learnSearchContainer ?? null;
+          renderLearnSearchButton(currentLearnSearchContainer, learnSearchState);
+        }
+      }
+      if ("addTimestampContainer" in options) {
+        currentAddTimestampContainer = options.addTimestampContainer ?? null;
+        renderAddTimestampButton(currentAddTimestampContainer, addTimestampState);
+      }
     },
     unmount() {
       sidepanelRoot.unmount();
       renderLearnSearchButton(null, learnSearchState);
+      renderAddTimestampButton(null, addTimestampState);
     },
   };
 }

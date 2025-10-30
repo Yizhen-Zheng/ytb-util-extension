@@ -4,6 +4,8 @@ const SIDEPANEL_HOST_ID = "dom-injection-host-root";
 const SIDEPANEL_CONTAINER_ID = "react-app-container";
 const LEARN_SEARCH_CONTAINER_ID = "learn-search-button-container";
 const LEARN_SEARCH_HOST_ID = "learn-search-host-root";
+const ADD_TIMESTAMP_CONTAINER_ID = "add-timestamp-button-container";
+const ADD_TIMESTAMP_HOST_ID = "add-timestamp-host-root";
 
 const mountState: { handle: MountHandle | null } = { handle: null };
 
@@ -44,7 +46,7 @@ function ensureLearnSearchHost(): {
     host = document.createElement("div");
     host.id = LEARN_SEARCH_HOST_ID;
   }
-  host.className = "style-scope ytd-masthead"; //use the same style-scope as voice search button
+  // host.className = "style-scope ytd-masthead"; // use the same style-scope as voice search button
   if (host.previousElementSibling !== voiceSearchButton) {
     voiceSearchButton.insertAdjacentElement("afterend", host);
   } // attach to search bar after voice search button
@@ -55,6 +57,37 @@ function ensureLearnSearchHost(): {
   if (!container) {
     container = document.createElement("div");
     container.id = LEARN_SEARCH_CONTAINER_ID;
+    shadowRoot.appendChild(container);
+  }
+  injectStyles(shadowRoot);
+  return { host, shadowRoot, container };
+}
+
+function ensureAddTimestampHost(): {
+  host: HTMLDivElement | null;
+  shadowRoot: ShadowRoot | null;
+  container: HTMLDivElement | null;
+} {
+  const rightControls = document.querySelector(".ytp-right-controls") as HTMLDivElement | null;
+  if (!rightControls) {
+    return { host: null, shadowRoot: null, container: null };
+  }
+
+  let host = document.getElementById(ADD_TIMESTAMP_HOST_ID) as HTMLDivElement | null;
+  if (!host) {
+    host = document.createElement("div");
+    host.id = ADD_TIMESTAMP_HOST_ID;
+  }
+  host.className = "ytp-button";
+  if (host.parentElement !== rightControls) {
+    rightControls.insertBefore(host, rightControls.firstChild);
+  }
+
+  const shadowRoot = host.shadowRoot ?? host.attachShadow({ mode: "open" });
+  let container = shadowRoot.querySelector<HTMLDivElement>(`#${ADD_TIMESTAMP_CONTAINER_ID}`);
+  if (!container) {
+    container = document.createElement("div");
+    container.id = ADD_TIMESTAMP_CONTAINER_ID;
     shadowRoot.appendChild(container);
   }
   injectStyles(shadowRoot);
@@ -75,7 +108,10 @@ function injectStyles(shadowRoot: ShadowRoot) {
 
 async function mountReact(targets: MountTargets) {
   if (mountState.handle) {
-    mountState.handle.update({ learnSearchContainer: targets.learnSearchContainer ?? null });
+    mountState.handle.update({
+      learnSearchContainer: targets.learnSearchContainer ?? null,
+      addTimestampContainer: targets.addTimestampContainer ?? null,
+    });
     return;
   }
   try {
@@ -92,6 +128,7 @@ async function mountReact(targets: MountTargets) {
     if (typeof mount === "function") {
       mountState.handle = mount(targets);
       updateLearnSearchMount();
+      updateAddTimestampMount();
       return;
     }
     console.error("Failed to resolve mountApp() from app.js");
@@ -101,26 +138,48 @@ async function mountReact(targets: MountTargets) {
 }
 
 function updateLearnSearchMount() {
+  // get existing or create a new container before mount/update
   const { container: learnSearchContainer } = ensureLearnSearchHost();
+  // pass the container to the mount handle
   if (mountState.handle) {
     mountState.handle.update({ learnSearchContainer: learnSearchContainer });
   }
 }
 
-function watchForVoiceSearchButton() {
+function updateAddTimestampMount() {
+  // get existing or create a new container before mount/update
+  const { container: addTimestampContainer } = ensureAddTimestampHost();
+  // pass the container to the mount handle
+  if (mountState.handle) {
+    mountState.handle.update({ addTimestampContainer: addTimestampContainer });
+  }
+}
+// FIX:  LearnSearchBtn not showing
+function watchForDynamicTargets() {
   updateLearnSearchMount();
-  const observer = new MutationObserver(() => {
+  updateAddTimestampMount();
+  const learnSearchObserver = new MutationObserver(() => {
     updateLearnSearchMount();
   });
-  observer.observe(document.body, { childList: true, subtree: true });
+  const addTimestampObserver = new MutationObserver(() => {
+    updateAddTimestampMount();
+  });
+
+  learnSearchObserver.observe(document.body, { childList: true, subtree: true });
+  addTimestampObserver.observe(document.body, { childList: true, subtree: true });
 }
 
 function start() {
   const { shadowRoot, container: sidepanelContainer } = ensureSidepanelHost();
   injectStyles(shadowRoot);
   const { container: learnSearchContainer } = ensureLearnSearchHost();
-  mountReact({ sidepanelContainer, learnSearchContainer: learnSearchContainer });
-  watchForVoiceSearchButton();
+  const { container: addTimestampContainer } = ensureAddTimestampHost();
+  mountReact({
+    sidepanelContainer,
+    learnSearchContainer: learnSearchContainer,
+    addTimestampContainer: addTimestampContainer,
+  });
+  watchForDynamicTargets();
 }
 
 // entrypoint
