@@ -108,11 +108,11 @@ function SidepanelContainer({ title, children }: SidepanelContainerProps) {
       }}
     >
       <div className="flex flex-row overflow-auto justify-between itemscenter  border border-[#ddd] bg-white rounded-t-2xl">
-        <h1>{title}</h1>
+        <h1 className="w-3/4 pl-4 text-2xl">{title}</h1>
         <CollapsibleTrigger asChild>
           <Button
             type="button"
-            className="flex w-12  items-center justify-between bg-gray-50 px-4 py-4 text-lg font-semibold text-black transition-colors hover:bg-gray-200 focus:outline-none rounded-tr-2xl "
+            className="flex w-12  items-center justify-between bg-gray-50 pr-4 text-lg font-semibold text-black transition-colors hover:bg-gray-200 focus:outline-none rounded-tr-2xl "
           >
             <ChevronDown className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`} />
           </Button>

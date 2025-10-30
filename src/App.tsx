@@ -1,10 +1,10 @@
-import AddTimestampBtn from "@/components/buttons/AddTimestampBtn";
-import SidepanelContainer from "@/components/SidepanelContainer";
+import SidepanelContainer from "@/components/sidepanel/SidepanelContainer";
+import SidePanelContent from "@/components/sidepanel/SidePanelContent";
 function App() {
   return (
     <>
       <SidepanelContainer title="Hello User">
-        <AddTimestampBtn />
+        <SidePanelContent />
       </SidepanelContainer>
     </>
   );
