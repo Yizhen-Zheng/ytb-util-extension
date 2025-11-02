@@ -4,14 +4,12 @@ import { ReactFlow, ReactFlowProvider, Background } from "@xyflow/react";
 import { roadmap } from "@/lib/default-value";
 import { nodeTypes, edgeTypes } from "@/lib/type-roadmap";
 import { buildGraph } from "@/lib/rf-ui-utils";
+import "@xyflow/react/dist/style.css";
+
 // --------- layout: depth->x, row->y ----------
 
 function SidePanelRoadMap() {
   const data = roadmap;
-  // const rf = useReactFlow();
-
-  // const [nodes, setNodes, onNodesChange] = useNodesState<Node>([]);
-  // const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
 
   const graph = useMemo(() => buildGraph(data[0], data), []);
 

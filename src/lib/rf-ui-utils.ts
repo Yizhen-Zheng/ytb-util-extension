@@ -3,26 +3,28 @@ import { type RoadmapNode } from "@/components/reactflow/RoadmapNode";
 import { type RoadmapEdge } from "@/components/reactflow/RoadmapEdge";
 import { X_OFFSET, Y_OFFSET } from "./default-value";
 // helpers to calculate node/edge position
-function buildGraph(root: RoadItem, items: RoadItem[] = []): { nodes: RoadmapNode[]; edges: RoadmapEdge[] } {
+function buildGraph(root: RoadItem, items: RoadItem[]): { nodes: RoadmapNode[]; edges: RoadmapEdge[] } {
   const nodes: RoadmapNode[] = [];
   const edges: RoadmapEdge[] = [];
   const map = new Map<string, RoadItem>(items.map((n) => [n.id, n]));
+  let y: number = 0;
 
-  function dfs(n: RoadItem, y: number) {
+  function dfs(n: RoadItem) {
     const node = makeNode(n, y);
     nodes.push(node);
     if (!n.childrenId) return;
     for (let i = 0; i < n.childrenId.length; i++) {
+      y++;
       const childId = n.childrenId[i];
       const child = map.get(childId);
       if (child != undefined) {
         const edge = makeEdge(n.id, child.id);
         edges.push(edge);
-        dfs(child, y + 1);
+        dfs(child);
       }
     }
   }
-  dfs(root, 0);
+  dfs(root);
   return { nodes, edges };
 }
 

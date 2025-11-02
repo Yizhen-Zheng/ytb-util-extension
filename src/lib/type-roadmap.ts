@@ -12,13 +12,6 @@ type RoadItem = {
   depth: 0 | 1 | 2 | 3;
 };
 
-type RoadmapMetrics = {
-  colWidth: number;
-  rowHeight: number;
-  pillHeight: number;
-  paddingX: number;
-  paddingY: number;
-};
 // 0 is for root
 // a tree always has a root(for query convenience)
 // layers are sorted (so when displaying, they are in order like "a", "b", "c")
@@ -35,4 +28,4 @@ const edgeTypes = { roadmapEdge: RoadmapEdge };
 
 export { nodeTypes, edgeTypes };
 
-export type { RoadItem, RoadmapMetrics, RoadmapNodeData, RoadmapEdgeData };
+export type { RoadItem, RoadmapNodeData, RoadmapEdgeData };

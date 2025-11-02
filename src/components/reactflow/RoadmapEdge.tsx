@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { type EdgeProps, type Edge, getSmoothStepPath, BaseEdge, EdgeText } from "@xyflow/react";
+import { type EdgeProps, type Edge, getSmoothStepPath, BaseEdge } from "@xyflow/react";
 
 import type { RoadmapEdgeData } from "@/lib/type-roadmap";
 
@@ -7,7 +7,7 @@ export type RoadmapEdge = Edge<RoadmapEdgeData>;
 
 const RoadmapEdge = memo((props: EdgeProps<RoadmapEdge>) => {
   const { sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition } = props;
-  const [edgePath, labelX, labelY] = getSmoothStepPath({
+  const [edgePath] = getSmoothStepPath({
     sourceX,
     sourceY,
     sourcePosition,
@@ -16,12 +16,6 @@ const RoadmapEdge = memo((props: EdgeProps<RoadmapEdge>) => {
     targetPosition,
   });
   const { label, labelStyle, markerStart, markerEnd, interactionWidth } = props;
-
-  // const mx = sourceX + ELBOW;
-  // const nx = targetX - ELBOW;
-  // const path = `M ${sourceX} ${sourceY} L ${mx} ${sourceY} C ${mx + CURVE} ${sourceY}, ${
-  //   nx - CURVE
-  // } ${targetY}, ${nx} ${targetY} L ${targetX} ${targetY}`;
 
   return (
     <>
@@ -32,8 +26,9 @@ const RoadmapEdge = memo((props: EdgeProps<RoadmapEdge>) => {
         markerEnd={markerEnd}
         markerStart={markerStart}
         interactionWidth={interactionWidth}
+        style={{ stroke: "gray", strokeWidth: 1.5 }}
       />
-      <EdgeText x={labelX} y={labelY} label={"Fundation"} />
+      {/* <EdgeText x={labelX} y={labelY} label={"Fundation"} /> */}
     </>
   );
 });

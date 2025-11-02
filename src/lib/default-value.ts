@@ -1,16 +1,7 @@
-import type { RoadmapMetrics } from "./type-roadmap";
 import type { RoadItem } from "./type-roadmap";
 // layout constants
-const DEFAULT_ROADMAP_METRICS: RoadmapMetrics = {
-  colWidth: 230,
-  rowHeight: 72,
-  pillHeight: 40,
-  paddingX: 24,
-  paddingY: 24,
-};
-
-const X_OFFSET = 100;
-const Y_OFFSET = 100;
+const X_OFFSET = 64;
+const Y_OFFSET = 108;
 
 // --------------- mockup data ----------------
 
@@ -56,4 +47,4 @@ const roadmap: RoadItem[] = [
   { id: "c2", title: "Design Systems & Handoff", done: false, collapsed: true, childrenId: [], depth: 2 },
 ];
 
-export { DEFAULT_ROADMAP_METRICS, roadmap, X_OFFSET, Y_OFFSET };
+export { roadmap, X_OFFSET, Y_OFFSET };
