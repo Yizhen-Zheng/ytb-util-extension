@@ -101,7 +101,7 @@ function SidepanelContainer({ title, children }: SidepanelContainerProps) {
     <Collapsible
       open={isOpen}
       onOpenChange={setIsOpen}
-      className="fixed right-4 z-2147483647 w-[350px] font-sans text-black"
+      className="fixed right-4 z-2147483647 w-[350px] font-sans text-black rounded-2xl"
       style={{
         top: panelPosition.top,
         ...(isOpen ? { bottom: panelPosition.bottom } : {}),

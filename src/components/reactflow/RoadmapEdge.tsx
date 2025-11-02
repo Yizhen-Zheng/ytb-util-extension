@@ -1,7 +1,14 @@
-import { BaseEdge, EdgeText, getBezierPath, type EdgeProps, type Edge } from "@xyflow/react";
+import { memo } from "react";
+import { type EdgeProps, type Edge, getBezierPath, BaseEdge, EdgeText } from "@xyflow/react";
 
-export type RoadmapEdge = Edge<{ data: { label: string } }, "PlainEdge">;
-const RoadmapEdge = (props: EdgeProps) => {
+import type { RoadmapEdgeData } from "@/lib/type-roadmap";
+
+// const ELBOW = 90;
+// const CURVE = 40;
+
+export type RoadmapEdge = Edge<RoadmapEdgeData>;
+
+const RoadmapEdge = memo((props: EdgeProps<RoadmapEdge>) => {
   const { sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition } = props;
   const [edgePath, labelX, labelY] = getBezierPath({
     sourceX,
@@ -12,6 +19,12 @@ const RoadmapEdge = (props: EdgeProps) => {
     targetPosition,
   });
   const { label, labelStyle, markerStart, markerEnd, interactionWidth } = props;
+
+  // const mx = sourceX + ELBOW;
+  // const nx = targetX - ELBOW;
+  // const path = `M ${sourceX} ${sourceY} L ${mx} ${sourceY} C ${mx + CURVE} ${sourceY}, ${
+  //   nx - CURVE
+  // } ${targetY}, ${nx} ${targetY} L ${targetX} ${targetY}`;
 
   return (
     <>
@@ -26,6 +39,8 @@ const RoadmapEdge = (props: EdgeProps) => {
       <EdgeText x={labelX} y={labelY} label={"Fundation"} />
     </>
   );
-};
+});
+
+RoadmapEdge.displayName = "RoadmapEdge";
 
 export default RoadmapEdge;

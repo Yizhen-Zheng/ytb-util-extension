@@ -1,31 +1,40 @@
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import SidePanelNotes from "@/components/sidepanel/SidePanelNodes";
 import { SidePanelRoadMap } from "@/components/sidepanel/SidePanelRoadMap";
-import type { RoadItem } from "@/components/sidepanel/SidePanelRoadMap";
+import type { RoadItem } from "@/lib/type-roadmap";
+// mockup data(
+// TODO: change to 'How to learn Figma' for better demo(sounds stupid)
 const roadmap: RoadItem = {
   id: "root",
   title: "Intro to React",
+  done: false,
+  collapsed: false,
   children: [
     {
       id: "a",
       title: "JSX & Components",
       done: true,
+      collapsed: true,
       children: [
-        { id: "a1", title: "Props vs State", done: true },
-        { id: "a2", title: "Event Handling" },
+        { id: "a1", title: "Props vs State", done: true, collapsed: true, children: [] },
+        { id: "a2", title: "Event Handling", done: true, collapsed: true, children: [] },
       ],
     },
     {
       id: "b",
       title: "Hooks",
+      done: false,
+      collapsed: false,
       children: [
-        { id: "b1", title: "useState" },
-        { id: "b2", title: "useEffect" },
+        { id: "b1", title: "useState", done: true, collapsed: true, children: [] },
+        { id: "b2", title: "useEffect", done: true, collapsed: true, children: [] },
+        { id: "b3", title: "useContext", done: true, collapsed: true, children: [] },
       ],
     },
-    { id: "c", title: "Routing (React Router)" },
+    { id: "c", title: "Routing (React Router)", done: false, collapsed: false, children: [] },
   ],
 };
+// nice, looks rich ^_
 
 export default function SidePanelContent() {
   return (
