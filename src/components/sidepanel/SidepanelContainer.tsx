@@ -58,11 +58,7 @@ function SidepanelContainer({ title, children }: SidepanelContainerProps) {
     };
 
     updatePanelPosition();
-
-    // const handleScroll = () => updatePanelPosition();//maybe it's better fixed position
     const handleResize = () => updatePanelPosition();
-
-    // window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize);
 
     const flexy = document.querySelector("ytd-watch-flexy");
@@ -90,7 +86,6 @@ function SidepanelContainer({ title, children }: SidepanelContainerProps) {
     }, 500);
 
     return () => {
-      // window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
       if (mutationObserver) mutationObserver.disconnect();
       window.clearInterval(intervalId);
@@ -118,7 +113,7 @@ function SidepanelContainer({ title, children }: SidepanelContainerProps) {
           </Button>
         </CollapsibleTrigger>
       </div>
-      <CollapsibleContent className="flex-1 overflow-hidden border-t border-gray-400 p-0 min-h-0 transition-[height,opacity] duration-200 data-[state=closed]:pointer-events-none data-[state=closed]:h-0 data-[state=closed]:opacity-0">
+      <CollapsibleContent className="w-full h-full flex-1 rounded-b-2xl overflow-hidden border-t border-gray-400 p-0 data-[state=open]:min-h-320 transition-[height,opacity] duration-200 data-[state=closed]:pointer-events-none data-[state=closed]:h-0 data-[state=closed]:opacity-0">
         <div className="flex flex-col gap-3 h-full bg-white transition-all duration-300">{children}</div>
       </CollapsibleContent>
     </Collapsible>

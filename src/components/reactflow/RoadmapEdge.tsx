@@ -1,16 +1,13 @@
 import { memo } from "react";
-import { type EdgeProps, type Edge, getBezierPath, BaseEdge, EdgeText } from "@xyflow/react";
+import { type EdgeProps, type Edge, getSmoothStepPath, BaseEdge, EdgeText } from "@xyflow/react";
 
 import type { RoadmapEdgeData } from "@/lib/type-roadmap";
-
-// const ELBOW = 90;
-// const CURVE = 40;
 
 export type RoadmapEdge = Edge<RoadmapEdgeData>;
 
 const RoadmapEdge = memo((props: EdgeProps<RoadmapEdge>) => {
   const { sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition } = props;
-  const [edgePath, labelX, labelY] = getBezierPath({
+  const [edgePath, labelX, labelY] = getSmoothStepPath({
     sourceX,
     sourceY,
     sourcePosition,

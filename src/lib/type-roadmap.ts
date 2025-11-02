@@ -7,7 +7,9 @@ type RoadItem = {
   title: string;
   done: boolean;
   collapsed: boolean;
-  children: RoadItem[];
+  // assuming when fetched from backend, the children are already sorted by relativity or whatever
+  childrenId: RoadItem["id"][];
+  depth: 0 | 1 | 2 | 3;
 };
 
 type RoadmapMetrics = {
@@ -17,28 +19,15 @@ type RoadmapMetrics = {
   paddingX: number;
   paddingY: number;
 };
-
+// 0 is for root
+// a tree always has a root(for query convenience)
+// layers are sorted (so when displaying, they are in order like "a", "b", "c")
 type RoadmapNodeData = {
   item: RoadItem;
-  depth: number;
-  hasChildren: boolean;
-  isCollapsed: boolean;
-  isDone: boolean;
-  onToggleDone: () => void;
-  onToggleCollapse: () => void;
-  metrics: RoadmapMetrics;
 };
 
 type RoadmapEdgeData = {
-  metrics: RoadmapMetrics;
-};
-
-type Placed = {
-  id: string;
-  depth: number; // 0..3
-  y: number; // row index
-  item: RoadItem;
-  parentId: string | null;
+  color: "black" | "blue" | "red";
 };
 
 const nodeTypes = { roadmapNode: RoadmapNode };
@@ -46,4 +35,4 @@ const edgeTypes = { roadmapEdge: RoadmapEdge };
 
 export { nodeTypes, edgeTypes };
 
-export type { RoadItem, RoadmapMetrics, RoadmapNodeData, RoadmapEdgeData, Placed };
+export type { RoadItem, RoadmapMetrics, RoadmapNodeData, RoadmapEdgeData };
