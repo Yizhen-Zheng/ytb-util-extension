@@ -10,18 +10,24 @@ interface SidepanelContainerProps {
 function SidepanelContainer({ title, children }: SidepanelContainerProps) {
   const [isOpen, setIsOpen] = useState(true);
   // const [panelPosition, setPanelPosition] = useState({ top: 72, bottom: 24 });
-  const panelPosition = { top: 72, bottom: 24 };
+  const panelPosition = { top: 80, bottom: 120, right: 24, width: 400 };
   const headerHeight = 44;
   return (
-    <div className="">
-      <div>
+    <div
+      className="fixed right-4 z-[2147483647]  rounded-2xl outline-1 outline-solid outline-gray-300  bg-white"
+      style={{
+        top: panelPosition.top,
+        right: panelPosition.right,
+        width: panelPosition.width,
+        ...(isOpen ? { bottom: panelPosition.bottom } : {}),
+      }}
+    >
+      <div className="w-full h-full  overflow-hidden">
         <Collapsible
           open={isOpen}
           onOpenChange={setIsOpen}
-          className="fixed right-4 z-2147483647 w-[350px] grid grid-rows-[auto,1fr] rounded-2xl  border-amber-950 border-8 font-sans "
+          className=" grid grid-rows-[auto,1fr] h-full "
           style={{
-            top: panelPosition.top,
-            ...(isOpen ? { bottom: panelPosition.bottom } : {}),
             gridTemplateRows: `${headerHeight}px 1fr`,
           }}
         >
@@ -37,11 +43,7 @@ function SidepanelContainer({ title, children }: SidepanelContainerProps) {
             </CollapsibleTrigger>
           </div>
 
-          <CollapsibleContent
-            asChild
-            forceMount
-            // className="w-full h-full flex-1 rounded-b-2xl overflow-hidden border-t border-gray-400 p-0  transition-[height,opacity] duration-200 data-[state=closed]:pointer-events-none data-[state=closed]:h-0 data-[state=closed]:opacity-0"
-          >
+          <CollapsibleContent asChild forceMount>
             <div className="min-h-0">
               <div className="h-full overflow-hidden rounded-b-2xl border-t border-gray-400 bg-white">
                 <div className="h-full flex flex-col gap-3">{children}</div>

@@ -4,36 +4,36 @@ import RFApp from "@/components/sidepanel/SidePanelRoadMap";
 import { Button } from "@/components/ui/button";
 
 export default function SidePanelContent() {
+  const buttonStyle = `px-4 py-2 text-sm font-medium  rounded-2xl transition-all
+            data-[state=active]:bg-gray-200  data-[state=active]:text-gray-900 
+            text-gray-600 hover:text-gray-900 hover:bg-gray-50"}`;
+  const spanStyle = "text-gray-800 hover:text-gray-900 ";
   return (
     <div className="w-full h-full">
-      <Tabs className="w-full h-full" defaultValue="tab1">
-        <TabsList className="items-start flex gap-2 p-2 bg-white border-b border-gray-200">
-          <TabsTrigger asChild value="tab1">
-            <Button
-              className={`px-4 py-2 text-sm font-medium  rounded-xl transition-all
-            data-[state=active]:bg-gray-200  data-[state=active]:text-gray-900 
-            text-gray-600 hover:text-gray-900 hover:bg-gray-50"}`}
-            >
-              Road Map
-            </Button>
-          </TabsTrigger>
-          <TabsTrigger asChild value="tab2">
-            <Button
-              className={`px-4 py-2 text-sm font-medium rounded-xl transition-all
-            data-[state=active]:bg-gray-200  data-[state=active]:text-gray-900 
-            text-gray-600 hover:text-gray-900 hover:bg-gray-50"}`}
-            >
-              Notes
-            </Button>
-          </TabsTrigger>
-        </TabsList>
+      <Tabs asChild defaultValue="tab1">
+        <div className="w-full h-full">
+          <TabsList asChild>
+            <div className="items-start justify-center flex flex-row gap-2 p-2 m-2 min-h-2 w-full">
+              <TabsTrigger asChild value="tab1">
+                <Button className={buttonStyle}>
+                  <span className={spanStyle}>Road Map</span>
+                </Button>
+              </TabsTrigger>
+              <TabsTrigger asChild value="tab2">
+                <Button className={buttonStyle}>
+                  <span className={spanStyle}>Notes</span>
+                </Button>
+              </TabsTrigger>
+            </div>
+          </TabsList>
 
-        <TabsContent className="w-full h-full " value="tab1">
-          <RFApp />
-        </TabsContent>
-        <TabsContent className="w-full h-full" value="tab2">
-          <SidePanelNotes />
-        </TabsContent>
+          <TabsContent asChild value="tab1">
+            <RFApp />
+          </TabsContent>
+          <TabsContent asChild value="tab2">
+            <SidePanelNotes />
+          </TabsContent>
+        </div>
       </Tabs>
     </div>
   );

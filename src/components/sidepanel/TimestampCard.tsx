@@ -27,7 +27,7 @@ export default function TimestampCard({
   onSelect,
 }: TimestampCardProps) {
   return (
-    <Card className="overflow-hidden border-none bg-white/90 shadow-[0px_18px_40px_rgba(15,23,42,0.08)]">
+    <Card className="w-full h-fulloverflow-hidden border-none bg-white/90 shadow-[0px_18px_40px_rgba(15,23,42,0.08)]">
       <CardContent className="flex flex-col gap-1 p-2">
         {items.length === 0 ? (
           <div className="rounded-lg bg-slate-50 px-4 py-6 text-center text-sm text-slate-500">
@@ -47,17 +47,10 @@ export default function TimestampCard({
               )}
             >
               <span className="inline-flex items-center gap-3">
-                <span
-                  className={cn(
-                    "h-2.5 w-2.5 rounded-full",
-                    item.dotColorClass
-                  )}
-                />
+                <span className={cn("h-2.5 w-2.5 rounded-full", item.dotColorClass)} />
                 <span className="font-medium text-slate-800">{item.title}</span>
               </span>
-              <span className="text-xs font-semibold text-slate-500">
-                {item.time}
-              </span>
+              <span className="text-xs font-semibold text-slate-500">{item.time}</span>
             </button>
           ))
         )}
