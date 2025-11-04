@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { BookOpen, Search } from "lucide-react";
+import { BookOpen } from "lucide-react";
 
 export default function LearnSearchBtn() {
   const [isHovered, setIsHovered] = useState(false);
@@ -29,24 +29,13 @@ export default function LearnSearchBtn() {
       {/* Main icon */}
       <div className="relative flex items-center justify-center">
         <BookOpen
-          size={22}
+          size={44}
           strokeWidth={1.5}
           className="text-white transition-opacity duration-200"
           style={{
             opacity: isHovered ? 0.9 : 1,
           }}
         />
-
-        {/* Small search badge overlay */}
-        <div
-          className="absolute -bottom-0.5 -right-0.5 bg-blue-500 rounded-full p-0.5"
-          style={{
-            width: "12px",
-            height: "12px",
-          }}
-        >
-          <Search size={8} strokeWidth={3} className="text-white" />
-        </div>
       </div>
 
       {/* Tooltip */}

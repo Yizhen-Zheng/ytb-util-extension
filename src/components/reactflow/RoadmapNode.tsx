@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { Position, type NodeProps, type Node } from "@xyflow/react";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronRight, Dot } from "lucide-react";
 import { BaseHandle } from "@/components/reactflow/base-handle";
 import { BaseNode, BaseNodeContent, BaseNodeHeader } from "@/components/reactflow/base-node";
 import { cn } from "@/lib/utils";
@@ -26,7 +26,8 @@ const RoadmapNode = memo((props: NodeProps<RoadmapNode>) => {
       <BaseHandle position={Position.Left} type="target" />
       <BaseHandle position={Position.Left} type="source" />
       <BaseNodeHeader>
-        <p className="text-lg">{item.title}</p>
+        <Dot />
+        <span className="text-lg">{item.title}</span>
       </BaseNodeHeader>
       <BaseNodeContent className={cn("flex items-center gap-4 ")}>
         <div className="flex gap-4 items-center">

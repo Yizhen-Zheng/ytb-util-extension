@@ -21,7 +21,7 @@ function SidePanelRoadMap() {
 }
 export default function RFApp() {
   return (
-    <div className="w-full h-full overflow-auto">
+    <div className="w-full h-full overflow-hidden">
       <ReactFlowProvider>
         <SidePanelRoadMap />
       </ReactFlowProvider>

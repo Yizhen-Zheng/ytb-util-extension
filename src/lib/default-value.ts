@@ -1,4 +1,5 @@
 import type { RoadItem } from "./type-roadmap";
+import type { TimestampItem } from "@/lib/type";
 // layout constants
 const X_OFFSET = 64;
 const Y_OFFSET = 108;
@@ -47,4 +48,21 @@ const roadmap: RoadItem[] = [
   { id: "c2", title: "Design Systems & Handoff", done: false, collapsed: true, childrenId: [], depth: 2 },
 ];
 
-export { roadmap, X_OFFSET, Y_OFFSET };
+const mockTimestamps: TimestampItem[] = [
+  {
+    id: "t1",
+    title: "Data Warehousing: An Enduring Concept for Analytical Insights",
+    time: "0:39",
+  },
+  {
+    id: "t2",
+    title: "Power BI Developers: The Bridge Between Business and Technology",
+    time: "1:10",
+  },
+  {
+    id: "t3",
+    title: "Inmon's Centralized Enterprise Data Warehouse Approach",
+    time: "1:13",
+  },
+];
+export { roadmap, X_OFFSET, Y_OFFSET, mockTimestamps };

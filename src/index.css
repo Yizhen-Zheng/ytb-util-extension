@@ -42,10 +42,11 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 }
-
+@theme {
+  --color-brnad-primary: #99a734;
+  --color-brand-secondary: #e3decd;
+}
 :root {
-  --color-brand-primary:oklch(0.9489 0.0076 61.45);
-  ----color-brand-secondary:oklch(0.8999 0.0234 93.35)
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);

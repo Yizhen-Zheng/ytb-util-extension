@@ -46,7 +46,8 @@ function ensureLearnSearchHost(): {
     host = document.createElement("div");
     host.id = LEARN_SEARCH_HOST_ID;
   }
-  // host.className = "style-scope ytd-masthead"; // use the same style-scope as voice search button
+  host.style.width = "fit-content";
+  host.style.height = "fit-content";
   if (host.previousElementSibling !== voiceSearchButton) {
     voiceSearchButton.insertAdjacentElement("afterend", host);
   } // attach to search bar after voice search button

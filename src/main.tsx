@@ -8,9 +8,9 @@ import AddTimestampBtn from "./components/buttons/AddTimestampBtn";
 import "./index.css";
 
 export type MountTargets = {
-  sidepanelContainer: Element;
-  learnSearchContainer?: Element | null;
-  addTimestampContainer?: Element | null;
+  sidepanelContainer: HTMLElement;
+  learnSearchContainer?: HTMLElement | null;
+  addTimestampContainer?: HTMLElement | null;
 };
 
 export type MountHandle = {
@@ -19,8 +19,8 @@ export type MountHandle = {
 };
 
 function renderLearnSearchButton(
-  container: Element | null | undefined,
-  state: { root: Root | null; host: Element | null }
+  container: HTMLElement | null | undefined,
+  state: { root: Root | null; host: HTMLElement | null }
 ) {
   console.log("LearnSearchButton container: ", container);
   console.log("LearnSearchButton state: ", state);
@@ -41,7 +41,7 @@ function renderLearnSearchButton(
     state.root = root;
     state.host = container;
   }
-
+  container.style.width = "fit-content";
   root.render(<LearnSearchBtn />);
 }
 
@@ -79,11 +79,11 @@ export function mountApp(targets: MountTargets): MountHandle {
     </React.StrictMode>
   );
 
-  const learnSearchState: { root: Root | null; host: Element | null } = {
+  const learnSearchState: { root: Root | null; host: HTMLElement | null } = {
     root: null,
     host: null,
   };
-  const addTimestampState: { root: Root | null; host: Element | null } = {
+  const addTimestampState: { root: Root | null; host: HTMLElement | null } = {
     root: null,
     host: null,
   };

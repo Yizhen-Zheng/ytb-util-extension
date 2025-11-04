@@ -1,5 +1,5 @@
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import SidePanelNotes from "@/components/sidepanel/SidePanelNotes";
+import SidePanelNotes from "@/components/sidepanel/SidePanelTimestamps";
 import RFApp from "@/components/sidepanel/SidePanelRoadMap";
 import { Button } from "@/components/ui/button";
 
@@ -11,9 +11,9 @@ export default function SidePanelContent() {
   return (
     <div className="w-full h-full">
       <Tabs asChild defaultValue="tab1">
-        <div className="w-full h-full">
-          <TabsList asChild>
-            <div className="items-start justify-center flex flex-row gap-2 p-2 m-2 min-h-2 w-full">
+        <div className="w-full h-full flex flex-col">
+          <div className="items-center justify-start flex flex-row gap-2 px-4 h-20 w-full">
+            <TabsList>
               <TabsTrigger asChild value="tab1">
                 <Button className={buttonStyle}>
                   <span className={spanStyle}>Road Map</span>
@@ -24,15 +24,16 @@ export default function SidePanelContent() {
                   <span className={spanStyle}>Notes</span>
                 </Button>
               </TabsTrigger>
-            </div>
-          </TabsList>
-
-          <TabsContent asChild value="tab1">
-            <RFApp />
-          </TabsContent>
-          <TabsContent asChild value="tab2">
-            <SidePanelNotes />
-          </TabsContent>
+            </TabsList>
+          </div>
+          <div className="grow">
+            <TabsContent asChild value="tab1">
+              <RFApp />
+            </TabsContent>
+            <TabsContent asChild value="tab2">
+              <SidePanelNotes />
+            </TabsContent>
+          </div>
         </div>
       </Tabs>
     </div>
