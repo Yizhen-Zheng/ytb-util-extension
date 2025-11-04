@@ -43,8 +43,9 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 @theme {
-  --color-brnad-primary: #99a734;
-  --color-brand-secondary: #e3decd;
+  --color-brnad-primary: #6eebfe;
+  --color-brand-secondary: #6cdcea;
+  /* tailwind green 300 */
 }
 :root {
   --radius: 0.625rem;

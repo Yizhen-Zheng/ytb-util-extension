@@ -13,9 +13,10 @@ function SidePanelContainer({ header, children }: SidePanelContainerProps) {
   // const [panelPosition, setPanelPosition] = useState({ top: 72, bottom: 24 });
   const panelPosition = { top: 80, bottom: 120, right: 24, width: 400 };
   const headerHeight = 36;
+  // set z-index lower than tooltip
   return (
     <div
-      className="fixed right-4 z-[2147483647]  rounded-2xl outline-1 outline-solid outline-gray-300  bg-white overflow-hidden"
+      className="fixed right-4 z-[1000]  rounded-2xl outline-1 outline-solid outline-gray-300  bg-white overflow-hidden"
       style={{
         top: panelPosition.top,
         right: panelPosition.right,

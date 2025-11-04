@@ -3,23 +3,28 @@ import { BookOpen } from "lucide-react";
 
 export default function LearnSearchBtn() {
   const [isHovered, setIsHovered] = useState(false);
-  useEffect(() => {
-    // Query the masthead element
-    const masthead = document.querySelector("#masthead, ytd-masthead, .ytd-masthead");
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
-    if (masthead) {
-      const computedStyle = window.getComputedStyle(masthead);
-      const bgColor = computedStyle.backgroundColor;
-      console.log("Masthead background color:", bgColor);
-    } else {
-      console.log("Masthead element not found");
+  useEffect(() => {
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    // set initial
+    setIsDarkMode(mql.matches);
+
+    const onChange = (e: MediaQueryListEvent) => setIsDarkMode(e.matches);
+
+    if (mql.addEventListener) {
+      mql.addEventListener("change", onChange);
+      return () => mql.removeEventListener("change", onChange);
+    } else if ((mql as any).addListener) {
+      (mql as any).addListener(onChange);
+      return () => (mql as any).removeListener(onChange);
     }
   }, []);
   return (
     <button
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative flex items-center justify-center w-10 h-10 rounded-full transition-all duration-200 bg-transparent hover:bg-white/10 active:bg-white/20"
+      className="h-[40px] w-[40px] relative flex items-center justify-center  rounded-full transition-all duration-200 bg-transparent hover:bg-white/10 active:bg-white/20 cursor-pointer"
       style={{
         marginLeft: "8px",
         marginRight: "0px",
@@ -27,13 +32,14 @@ export default function LearnSearchBtn() {
       aria-label="Search learning content"
     >
       {/* Main icon */}
-      <div className="relative flex items-center justify-center">
+      <div className="relative flex items-center justify-center w-full h-full rounded-full overflow-hidden bg-gray-100">
         <BookOpen
-          size={44}
+          size={24}
           strokeWidth={1.5}
           className="text-white transition-opacity duration-200"
           style={{
             opacity: isHovered ? 0.9 : 1,
+            color: isDarkMode ? "white" : "black",
           }}
         />
       </div>

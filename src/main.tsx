@@ -42,12 +42,13 @@ function renderLearnSearchButton(
     state.host = container;
   }
   container.style.width = "fit-content";
+  container.style.height = "fit-content";
   root.render(<LearnSearchBtn />);
 }
 
 function renderAddTimestampButton(
-  container: Element | null | undefined,
-  state: { root: Root | null; host: Element | null }
+  container: HTMLElement | null | undefined,
+  state: { root: Root | null; host: HTMLElement | null }
 ) {
   if (!container) {
     if (state.root) {
@@ -68,6 +69,8 @@ function renderAddTimestampButton(
     state.host = container;
   }
 
+  container.style.width = "fit-content";
+  container.style.height = "fit-content";
   root.render(<AddTimestampBtn />);
 }
 
